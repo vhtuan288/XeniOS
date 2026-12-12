@@ -1520,7 +1520,8 @@ bool MetalRenderTargetCache::PerformTransfersAndResolveClears(
         render_targets[i]) {
       RecordPerformedTransfers(
           static_cast<MetalRenderTarget*>(render_targets[i]),
-          render_target_transfers[i]);
+          render_target_transfers[i],
+          (output.component_tracking_mask & (uint32_t(1) << i)) != 0);
     }
   }
   for (const RenderTargetKey& key : output.deferred_clear_targets) {
