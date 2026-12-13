@@ -976,14 +976,14 @@ class RenderTargetCache {
       const draw_util::ResolveInfo& resolve_info,
       draw_util::ResolveCopyShaderIndex copy_shader,
       bool allow_full32_4x_average = false,
-      bool allow_cross_depth_color = false,
-      bool allow_full32_rgb10f_1x = false,
+      bool allow_cross_depth_color = false, bool allow_full32_rgb10f_1x = false,
       bool allow_full64_rgba16_1x = false,
       bool allow_full64_rgb10f_rgba16_1x = false,
       bool allow_samples_as_pixels = false,
       bool allow_full64_rgb10f_rgba16_average = false,
       bool allow_full32_1x_conversion = false,
-      bool allow_pixels_as_4x_samples = false) const;
+      bool allow_pixels_as_4x_samples = false,
+      bool allow_from_render_targets = false) const;
 
   // What a resolve clear will write, without creating render targets or
   // changing ownership: the rectangle (in the render targets' pixels) and the
