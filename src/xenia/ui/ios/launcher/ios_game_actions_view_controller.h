@@ -70,6 +70,9 @@ typedef NS_ENUM(NSInteger, XeniaIOSGameAction) {
 @property(nonatomic, copy) void (^conversionChoicesLoader)
     (void (^update)(NSString* summary, BOOL estimating,
                     NSArray<XeniaIOSZarConversionChoice*>* choices));
+// The game's own icon, shown on a blur of itself in place of the cover until (unless) art
+// arrives, as when offline. Set before the view loads.
+@property(nonatomic, retain) UIImage* fallbackIcon;
 // ⋯'s destructive entry for the game ("Delete Game", or "Remove from Library" for a linked game);
 // no entry when nil. Set before the view loads.
 @property(nonatomic, copy) NSString* deleteTitle;
